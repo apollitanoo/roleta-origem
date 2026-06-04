@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kurotsukiyo — Sistema de Origem</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    background:
+    radial-gradient(circle at top, rgba(140,110,30,.2), transparent 40%),
+    linear-gradient(to bottom,#090909,#111,#090909);
+
+    font-family:'Cinzel', serif;
+    color:white;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:900px;
+
+    background:rgba(0,0,0,.75);
+
+    border:2px solid #c9a64b;
+    border-radius:20px;
+
+    padding:40px;
+
+    text-align:center;
+
+    box-shadow:
+    0 0 25px rgba(201,166,75,.25),
+    inset 0 0 25px rgba(201,166,75,.08);
+}
+
+.japanese{
+    color:#c9a64b;
+    font-size:1.1rem;
+    letter-spacing:4px;
+}
+
+h1{
+    margin-top:10px;
+    margin-bottom:15px;
+
+    color:#f0d78a;
+    font-size:2.2rem;
+}
+
+.desc{
+    color:#cfcfcf;
+    margin-bottom:35px;
+    line-height:1.5;
+}
+
+button{
+    padding:15px 35px;
+
+    border:none;
+    border-radius:12px;
+
+    background:linear-gradient(135deg,#c9a64b,#f0d78a);
+
+    color:#111;
+
+    font-size:1rem;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.loading{
+    margin-top:30px;
+    font-size:1.1rem;
+    color:#f0d78a;
+    display:none;
+}
+
+.resultados{
+    margin-top:35px;
+
+    display:none;
+
+    gap:20px;
+    flex-wrap:wrap;
+
+    justify-content:center;
+}
+
+.card{
+    width:230px;
+
+    background:#151515;
+
+    border:1px solid #444;
+    border-radius:15px;
+
+    padding:20px;
+}
+
+.card h2{
+    font-size:.95rem;
+    color:#bdbdbd;
+    margin-bottom:10px;
+}
+
+.valor{
+    font-size:1.5rem;
+    font-weight:bold;
+}
+
+.humano{
+    color:#ffffff;
+}
+
+.kuroshin{
+    color:#d13636;
+}
+
+.seimei{
+    color:#f0d78a;
+}
+
+.kokumei{
+    color:#8f5bff;
+}
+
+.magatsu{
+    color:#ff2020;
+    text-shadow:0 0 15px #ff2020;
+}
+
+.takamagahara{
+    color:#87ceeb;
+}
+
+.yomikai{
+    color:#c45cff;
+}
+
+.footer{
+    margin-top:30px;
+    color:#777;
+    font-size:.85rem;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="japanese">
+        高天原 • 黄泉界
+    </div>
+
+    <h1>Sistema de Origem</h1>
+
+    <p class="desc">
+        O destino de um cidadão de Kurotsukiyo será definido.
+    </p>
+
+    <button onclick="sortear()">
+        Realizar Sorteio
+    </button>
+
+    <div class="loading" id="loading">
+        Determinando destino...
+    </div>
+
+    <div class="resultados" id="resultados">
+
+        <div class="card">
+            <h2>ESPÉCIE</h2>
+            <div class="valor" id="especie"></div>
+        </div>
+
+        <div class="card">
+            <h2>MUNDO</h2>
+            <div class="valor" id="mundo"></div>
+        </div>
+
+        <div class="card">
+            <h2>ENERGIA</h2>
+            <div class="valor" id="energia"></div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Kurotsukiyo RPG
+    </div>
+
+</div>
+
+<script>
+
+function random100(){
+    return Math.floor(Math.random() * 100) + 1;
+}
+
+function sortearEspecie(){
+
+    let n = random100();
+
+    if(n <= 90){
+        return {
+            nome:"Humano",
+            classe:"humano"
+        };
+    }
+
+    return {
+        nome:"Kuroshin",
+        classe:"kuroshin"
+    };
+}
+
+function sortearMundo(){
+
+    let n = random100();
+
+    if(n <= 50){
+        return {
+            nome:"Takamagahara",
+            classe:"takamagahara"
+        };
+    }
+
+    return {
+        nome:"Yomikai",
+        classe:"yomikai"
+    };
+}
+
+function sortearEnergia(){
+
+    let n = random100();
+
+    if(n <= 80){
+        return {
+            nome:"Seimei",
+            classe:"seimei"
+        };
+    }
+
+    if(n <= 95){
+        return {
+            nome:"Kokumei",
+            classe:"kokumei"
+        };
+    }
+
+    return {
+        nome:"Magatsu",
+        classe:"magatsu"
+    };
+}
+
+function sortear(){
+
+    document.getElementById("resultados").style.display = "none";
+    document.getElementById("loading").style.display = "block";
+
+    setTimeout(() => {
+
+        let especie = sortearEspecie();
+        let mundo = sortearMundo();
+        let energia = sortearEnergia();
+
+        let especieDiv = document.getElementById("especie");
+        especieDiv.innerText = especie.nome;
+        especieDiv.className = "valor " + especie.classe;
+
+        let mundoDiv = document.getElementById("mundo");
+        mundoDiv.innerText = mundo.nome;
+        mundoDiv.className = "valor " + mundo.classe;
+
+        let energiaDiv = document.getElementById("energia");
+        energiaDiv.innerText = energia.nome;
+        energiaDiv.className = "valor " + energia.classe;
+
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("resultados").style.display = "flex";
+
+    }, 2500);
+
+}
+
+</script>
+
+</body>
+</html>
